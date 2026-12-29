@@ -38,7 +38,8 @@ npm run dev
 
 1. Create a Supabase project, then `npx supabase link` and `npx supabase db push`.
 2. In Supabase Auth settings, set the site URL and a minimum password length of 8.
-3. Deploy to Vercel with the three variables from `.env.example`, plus `APP_URL` (your address, used in receipt and QR links).
+3. Import the repository in Vercel with the three variables from `.env.example`. `vercel.json` runs it in Mumbai, next to the database. With your own domain, also set `APP_URL` to it, so receipt and QR links use that address.
+4. Pushes to `main` go live automatically. Database changes do not: apply new migrations before pushing code that needs them.
 
 ## Not built yet
 
