@@ -1,0 +1,22 @@
+# Render setup: New > Blueprint, pick this repository. Render asks for the secret key.
+services:
+  - type: web
+    name: gym-app
+    runtime: node
+    region: singapore # closest to the Mumbai database; cannot be changed later
+    plan: free # sleeps after 15 idle minutes; use a paid plan for real gyms
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        value: https://pxcepnmuqccxbdnlgekr.supabase.co
+      - key: NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY # safe to share: the database rules protect the data
+        value: sb_publishable_yZzXxzfBCL9-WUsDmr9Q-Q_JuxJRWQm
+      - key: SUPABASE_SECRET_KEY # never write this one here
+        sync: false
